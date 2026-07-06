@@ -82,6 +82,12 @@
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --font-sans: var(--font-poppins);
+  --pillnav-base: #f1f5f9;
+  --pillnav-pill-bg: #0f172a;
+  --pillnav-hover-text: #0f172a;
+  --pillnav-pill-text: #ffffff;
+  --toggle-bg: #e2e8f0;
+  --toggle-color: #0f172a;
 }
 
 .dark {
@@ -116,10 +122,21 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --pillnav-base: #0f172a;
+  --pillnav-pill-bg: #ffffff;
+  --pillnav-hover-text: #ffffff;
+  --pillnav-pill-text: #0f172a;
+  --toggle-bg: #334155;
+  --toggle-color: #f8fafc;
 }
 
-body {
+html {
   font-family: var(--font-poppins), sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+*, *::before, *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 @layer base {
