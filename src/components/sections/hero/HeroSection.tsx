@@ -7,8 +7,6 @@ import SideRays from "@/components/bits/background/side-rays";
 import BlurText from "@/components/bits/BlurText";
 import ElectricBorder from "@/components/bits/ElectricBorder";
 import ProfileCard from "@/components/bits/ProfileCard";
-import { Navbar } from "@/components/layout/Navbar";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useTheme } from "@/hooks/useTheme";
 import { heroData } from "@/data/hero";
 
@@ -17,9 +15,9 @@ const HeroSection = () => {
   const isDark = theme === "dark";
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-linear-to-b from-[#f0f4ff] to-[#c9dfff] dark:from-[#080b11] dark:to-[#1d3a7e]">
+    <div className="relative isolate min-h-svh w-full overflow-hidden bg-linear-to-b from-[#f0f4ff] via-[#d9e9ff] to-[#c9dfff] dark:from-[#080b11] dark:via-[#0f172a] dark:to-[#1d3a7e]">
       {/* Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      <div className="pointer-events-none absolute inset-0 z-0">
         <SideRays
           speed={2.5}
           rayColor1={isDark ? "#EAB308" : "#d97706"}
@@ -36,33 +34,21 @@ const HeroSection = () => {
       </div>
 
       {/* Radial gradient overlay */}
-      <div className="absolute inset-0 z-1 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0)_0%,rgba(240,248,255,0.8)_100%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0)_0%,rgba(8,11,17,0.8)_100%)]" />
-
-      {/* Navbar */}
-      <Navbar />
-
-      {/* Floating Theme Toggle */}
-      <div className="fixed top-4 right-4 z-1001">
-        <ThemeToggle />
-      </div>
+      <div className="pointer-events-none absolute inset-0 z-1 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0)_0%,rgba(240,248,255,0.72)_100%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0)_0%,rgba(8,11,17,0.82)_100%)]" />
 
       {/* Content */}
-      <div className="relative z-10 flex h-full w-full flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 lg:gap-0 px-4 sm:px-8 lg:px-20 pb-10 lg:pb-20 pt-20 lg:pt-0">
+      <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-7xl flex-col items-center justify-between gap-12 px-5 pb-12 pt-28 sm:px-8 sm:pb-14 sm:pt-32 md:gap-14 lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)] lg:items-center lg:gap-12 lg:px-12 lg:pb-16 lg:pt-28 xl:px-16">
         {/* Text Content */}
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left max-w-xl">
+        <div className="flex max-w-2xl flex-col items-center text-center lg:items-start lg:text-left">
           <motion.div
-            className="shrink-0 scale-[0.6] sm:scale-[0.7] md:scale-[0.85] lg:scale-100 origin-center"
+            className="shrink-0 origin-center"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.7 }}
           >
-            <BlurText
-              text={heroData.title}
-              delay={150}
-              animateBy="words"
-              direction="top"
-              className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl xl:text-7xl font-bold bg-linear-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent leading-tight"
-            />
+            <h1 className="max-w-[12ch] text-balance bg-linear-to-r from-blue-500 via-sky-400 to-amber-400 bg-clip-text text-4xl font-extrabold leading-[0.95] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+              {heroData.title}
+            </h1>
           </motion.div>
 
           <BlurText
@@ -70,7 +56,7 @@ const HeroSection = () => {
             delay={150}
             animateBy="words"
             direction="top"
-            className="mt-2 text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold text-foreground/90 dark:text-white/90"
+            className="mt-4 text-pretty text-lg font-semibold tracking-wide text-foreground/90 dark:text-white/90 sm:text-xl md:text-2xl lg:text-3xl"
           />
 
           <BlurText
@@ -78,12 +64,12 @@ const HeroSection = () => {
             delay={180}
             animateBy="words"
             direction="top"
-            className="mt-4 text-sm sm:text-base md:text-lg text-foreground/70 dark:text-white/70 max-w-md lg:max-w-lg leading-relaxed"
+            className="mt-5 max-w-xl text-pretty text-sm leading-7 text-foreground/70 dark:text-white/70 sm:text-base md:text-lg lg:mt-6 lg:max-w-xl"
           />
 
           {/* CTA Button */}
           <motion.div
-            className="mt-8"
+            className="mt-8 sm:mt-10"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.5 }}
@@ -96,11 +82,9 @@ const HeroSection = () => {
             >
               <Link
                 href={heroData.callToAction.url}
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-linear-to-r from-yellow-500 to-yellow-600 px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold text-black shadow-lg transition-all duration-300 hover:shadow-yellow-500/30 hover:scale-105"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-linear-to-r from-yellow-400 via-amber-400 to-yellow-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_12px_30px_rgba(234,179,8,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(234,179,8,0.32)] sm:px-8 sm:py-4 sm:text-base"
               >
-                <span className="relative z-10">
-                  {heroData.callToAction.label}
-                </span>
+                <span className="relative z-10">{heroData.callToAction.label}</span>
                 <ArrowRight
                   size={18}
                   className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
@@ -113,7 +97,7 @@ const HeroSection = () => {
 
         {/* ProfileCard */}
         <motion.div
-          className="shrink-0 scale-[0.6] sm:scale-[0.7] md:scale-[0.85] lg:scale-100 origin-center"
+          className="shrink-0 origin-center self-center justify-self-center lg:self-end lg:justify-self-end"
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.5, duration: 0.7 }}
@@ -140,7 +124,7 @@ const HeroSection = () => {
       </div>
 
       {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-linear-to-t from-background to-transparent z-5 pointer-events-none" />
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-5 h-28 bg-linear-to-t from-background via-background/70 to-transparent sm:h-32 lg:h-40" />
     </div>
   );
 };

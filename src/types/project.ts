@@ -3,8 +3,11 @@ export interface Project {
   slug: string;
   title: string;
   description: string;
+  longDescription?: string;
   image?: string;
   tags: string[];
   demoUrl?: string;
   repoUrl?: string;
+  featured?: boolean;
+  highlights?: string[];
 }
