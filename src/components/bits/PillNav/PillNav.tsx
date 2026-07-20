@@ -301,11 +301,18 @@ const PillNav: React.FC<PillNavProps> = ({
           </span>
         </span>
         {isActive && (
+          <>
+          <span
+            className="absolute left-1/2 -top-1.5 -translate-x-1/2 w-3 h-3 rounded-full z-4"
+            style={{ background: "var(--base, #000)" }}
+            aria-hidden="true"
+          />
           <span
             className="absolute left-1/2 -bottom-1.5 -translate-x-1/2 w-3 h-3 rounded-full z-4"
             style={{ background: "var(--base, #000)" }}
             aria-hidden="true"
           />
+          </>
         )}
       </>
     );

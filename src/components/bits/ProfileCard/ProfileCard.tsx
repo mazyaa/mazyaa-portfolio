@@ -74,11 +74,11 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
   enableMobileTilt = false,
   mobileTiltSensitivity = 5,
   miniAvatarUrl,
-  name = 'Javi A. Torres',
-  title = 'Software Engineer',
-  handle = 'javicodes',
-  status = 'Online',
-  contactText = 'Contact',
+  name = '',
+  title = '',
+  handle = '',
+  status = '',
+  contactText = '',
   showUserInfo = true,
   onContactClick
 }) => {
@@ -450,7 +450,7 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
     >
       {behindGlowEnabled && (
         <div
-          className="absolute inset-0 z-0 pointer-events-none transition-opacity duration-200 ease-out"
+          className="absolute w-25 inset-0 z-0 pointer-events-none transition-opacity duration-200 ease-out"
           style={{
             background: `radial-gradient(circle at var(--pointer-x) var(--pointer-y), var(--behind-glow-color) 0%, transparent var(--behind-glow-size))`,
             filter: 'blur(50px) saturate(1.1)',
@@ -465,6 +465,7 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
             height: '80svh',
             maxHeight: '540px',
             aspectRatio: '0.718',
+            maxWidth: 'calc(100vw - 2rem)',
             borderRadius: cardRadius,
             backgroundBlendMode: 'color-dodge, normal, normal, normal',
             boxShadow:
@@ -517,7 +518,7 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
               }}
             >
               <Image
-                className="w-full absolute left-1/2 will-change-transform transition-transform duration-120 ease-out"
+                className="w-full absolute left-1/2 xl:top-3 lg:top-4 top-5 will-change-transform transition-transform duration-120 ease-out"
                 src={avatarUrl}
                 alt={`${name || 'User'} avatar`}
                 loading="lazy"

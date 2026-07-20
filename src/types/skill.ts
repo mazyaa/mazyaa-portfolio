@@ -1,5 +1,10 @@
 export interface Skill {
   name: string;
-  category: "frontend" | "backend" | "tools" | "design";
+  category: string;
   icon?: string;
+}
+
+export interface SkillCategory {
+  key: string;
+  label: string;
 }

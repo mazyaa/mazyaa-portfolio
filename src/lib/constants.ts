@@ -5,7 +5,7 @@ export const siteConfig = {
   url: "https://mazyaa.dev",
   email: "azisdryaa9128@gmail.com",
   socials: {
-    github: "https://github.com/mzryya",
+    github: "https://github.com/mazyaa",
     linkedin: "https://linkedin.com/in/mzryya",
   },
   navItems: [

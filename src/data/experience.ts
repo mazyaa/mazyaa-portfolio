@@ -2,27 +2,39 @@ import type { Experience } from "@/types/experience";
 
 export const experiences: Experience[] = [
   {
-    company: "Tech Corp",
-    role: "Fullstack Developer",
-    period: "2024 — Present",
+    company: "Ministry of Manpower of Indonesia",
+    role: "Freelance Event Operator",
+    period: "Sep 2025 — Present",
     description:
-      "Leading development of modern web applications using Next.js and TypeScript. Architecting scalable frontend systems and collaborating with cross-functional teams to deliver high-impact features.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+      "Support national-scale occupational safety (K3) events across multiple cities. Operate presentation and multimedia systems, coordinate with speakers and organizers, and ensure smooth technical execution of conferences.",
+    technologies: ["Event Technology", "AV Systems", "Live Streaming"],
+    type: "work",
   },
   {
-    company: "Digital Agency",
-    role: "Frontend Developer",
-    period: "2022 — 2024",
+    company: "HUMANIKA – Universitas Banten Jaya",
+    role: "Head of PMB Department",
+    period: "Jul 2024 — Jul 2025",
     description:
-      "Built responsive, accessible user interfaces for client projects across various industries. Migrated legacy codebases to modern React architectures, improving performance and developer experience.",
-    technologies: ["React", "JavaScript", "SASS", "REST APIs"],
+      "Led a department of seven members to design learning syllabi and teach modern web development. Introduced React.js, Express.js, and UI/UX design with Figma to students, guiding them through hands-on software projects.",
+    technologies: ["React.js", "Express.js", "Figma", "Mentorship"],
+    type: "organization",
   },
   {
-    company: "StartupLab",
-    role: "Junior Developer",
-    period: "2021 — 2022",
+    company: "PT Veritrust Global Solusindo",
+    role: "Content Manager",
+    period: "Apr 2023 — Present",
     description:
-      "Developed and maintained features for a SaaS platform. Collaborated in an agile team environment, participated in code reviews, and contributed to technical documentation.",
-    technologies: ["React", "Node.js", "MongoDB", "Git"],
+      "Lead the company's digital content production and educational content strategy for Occupational Health and Safety (K3) certification programs. Manage creative teams, produce educational videos, analyze content performance, and collaborate cross-functionally to improve brand awareness.",
+    technologies: ["Content Strategy", "Analytics", "Team Management", "Video Production"],
+    type: "work",
+  },
+  {
+    company: "PASKIBRA SMA Negeri 1 Malingping",
+    role: "Chairman",
+    period: "Dec 2019 — Jan 2021",
+    description:
+      "Led organizational activities for the school's flag-raising troop. Coordinated members, organized training schedules, and managed communication with school officials to ensure smooth operations.",
+    technologies: ["Leadership", "Event Coordination"],
+    type: "organization",
   },
 ];

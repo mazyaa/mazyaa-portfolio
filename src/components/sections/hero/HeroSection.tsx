@@ -39,32 +39,29 @@ const HeroSection = () => {
       {/* Content */}
       <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-7xl flex-col items-center justify-between gap-12 px-5 pb-12 pt-28 sm:px-8 sm:pb-14 sm:pt-32 md:gap-14 lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)] lg:items-center lg:gap-12 lg:px-12 lg:pb-16 lg:pt-28 xl:px-16">
         {/* Text Content */}
-        <div className="flex max-w-2xl flex-col items-center text-center lg:items-start lg:text-left">
+        <div className="flex max-w-2xl flex-col lg:items-start lg:text-left">
           <motion.div
             className="shrink-0 origin-center"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.7 }}
           >
-            <h1 className="max-w-[12ch] text-balance bg-linear-to-r from-blue-500 via-sky-400 to-amber-400 bg-clip-text text-4xl font-extrabold leading-[0.95] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+            <div className="flex gap-2 flex-col">
+              <h1 className="max-w-[12ch] text-balance bg-linear-to-r from-blue-500 via-sky-400 to-amber-400 bg-clip-text font-medium leading-[0.95] tracking-tight text-transparent text-xl lg:text-md xl:text-xl">
               {heroData.title}
             </h1>
+            <h1 className="text-balance bg-linear-to-r from-blue-500 via-sky-400 to-amber-400 bg-clip-text text-5xl font-bold leading-[0.95] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl xl:text-6xl">
+              {heroData.subtitle}
+            </h1>
+            </div>
           </motion.div>
-
-          <BlurText
-            text={heroData.subtitle}
-            delay={150}
-            animateBy="words"
-            direction="top"
-            className="mt-4 text-pretty text-lg font-semibold tracking-wide text-foreground/90 dark:text-white/90 sm:text-xl md:text-2xl lg:text-3xl"
-          />
 
           <BlurText
             text={heroData.description}
             delay={180}
             animateBy="words"
             direction="top"
-            className="mt-5 max-w-xl text-pretty text-sm leading-7 text-foreground/70 dark:text-white/70 sm:text-base md:text-lg lg:mt-6 lg:max-w-xl"
+            className="mt-5 max-w-xl text-pretty text-md xl:leading-7 text-foreground/70 dark:text-white/70 lg:mt-6 lg:max-w-xl"
           />
 
           {/* CTA Button */}
@@ -75,14 +72,15 @@ const HeroSection = () => {
             transition={{ delay: 1.2, duration: 0.5 }}
           >
             <ElectricBorder
-              color="#EAB308"
+              color="#ffffff"
               speed={1}
               chaos={0.12}
               borderRadius={9999}
+              className="inline-block"
             >
               <Link
                 href={heroData.callToAction.url}
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-linear-to-r from-yellow-400 via-amber-400 to-yellow-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_12px_30px_rgba(234,179,8,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(234,179,8,0.32)] sm:px-8 sm:py-4 sm:text-base"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-linear-to-r from-blue-900 via-blue-700 to-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(234,179,8,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(234,179,8,0.32)] sm:px-8 sm:py-4 sm:text-base"
               >
                 <span className="relative z-10">{heroData.callToAction.label}</span>
                 <ArrowRight
@@ -108,7 +106,7 @@ const HeroSection = () => {
             handle="mzryya"
             status="available"
             contactText="Contact Me"
-            avatarUrl="/images/profile-picturee.png"
+            avatarUrl="/images/azift.png"
             showUserInfo
             enableTilt={true}
             enableMobileTilt={false}

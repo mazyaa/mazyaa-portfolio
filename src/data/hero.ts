@@ -1,9 +1,10 @@
 export const heroData = {
-    title: "Hello, I'M Muhamad Azi Sudarya!",
-    subtitle: "I'M a Fullstack Developer",
-    description: "I am a passionate fullstack developer with experience in building web applications using modern technologies. I enjoy creating efficient and scalable solutions.",
-    callToAction: {
-        label: "View My Projects",
-        url: "/projects"
-    }
-}
+  title: "Hello, I'M Azi 👋",
+  subtitle: "Fullstack Developer",
+  description:
+    "I specialize in building modern fullstack web applications with Next.js, React, TypeScript, and Node.js. My focus is on creating scalable systems, intuitive user experiences, and maintainable code that solve real-world problems through thoughtful software engineering.",
+  callToAction: {
+    label: "View My Projects",
+    url: "/projects",
+  },
+};

@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Footer } from "@/components/layout/Footer";
+import SmoothScroll from "@/components/common/SmoothScrolling";
 
 export default function MarketingLayout({
   children,
@@ -13,7 +14,7 @@ export default function MarketingLayout({
       <div className="fixed right-4 top-4 z-1001 sm:right-5 sm:top-5">
         <ThemeToggle />
       </div>
-      {children}
+      <SmoothScroll>{children}</SmoothScroll>
       <Footer />
     </main>
   );
