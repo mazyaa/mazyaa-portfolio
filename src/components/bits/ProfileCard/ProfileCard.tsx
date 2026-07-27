@@ -521,9 +521,9 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
                 className="w-full absolute left-1/2 xl:top-3 lg:top-4 top-5 will-change-transform transition-transform duration-120 ease-out"
                 src={avatarUrl}
                 alt={`${name || 'User'} avatar`}
-                loading="lazy"
                 width={800}
                 height={800}
+                priority
                 style={{
                   transformOrigin: '50% 100%',
                   transform:
@@ -561,7 +561,7 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
                         className="w-full h-full object-cover rounded-full"
                         src={miniAvatarUrl || avatarUrl}
                         alt={`${name || 'User'} mini avatar`}
-                        loading="lazy"
+                        priority
                         width={48}
                         height={48}
                         style={{ display: 'block', gridArea: 'auto', borderRadius: '50%', pointerEvents: 'auto' }}

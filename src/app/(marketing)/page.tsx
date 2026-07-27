@@ -29,10 +29,10 @@ export default function Home() {
         className="bg-linear-to-b from-[#f0f4ff] via-[#d9e9ff] to-[#c9dfff] dark:from-[#080b11] dark:via-[#0f172a] dark:to-[#1d3a7e]"
       />
       <FeaturedProjectsSection
-        rayOrigin="bottom-right"
+        rayOrigin="top-left"
         className="bg-linear-to-b from-[#f0f4ff] via-[#d9e9ff] to-[#c9dfff] dark:from-[#080b11] dark:via-[#0f172a] dark:to-[#1d3a7e]"
       />
-      <ContactSection rayOrigin="top-left" />
+      <ContactSection rayOrigin="bottom-right" />
     </>
   );
 }

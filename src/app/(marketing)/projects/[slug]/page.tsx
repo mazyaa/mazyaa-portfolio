@@ -3,6 +3,7 @@ import { SectionShell } from "@/components/common/SectionShell";
 import { projects } from "@/data/projects";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 
 function GitHubIcon({ size = 16 }: { size?: number }) {
   return (
@@ -34,16 +35,30 @@ export default async function ProjectDetailPage({ params }: Props) {
         </Link>
 
         <div className="max-w-3xl">
-          {/* Image placeholder */}
-          <div
-            className={`mb-8 flex h-56 items-center justify-center rounded-xl bg-linear-to-br sm:h-72 ${
-              project.image || "from-muted to-muted/50"
-            }`}
-          >
-            <span className="text-6xl font-black tracking-tight text-white/20 select-none">
-              {project.title.charAt(0)}
-            </span>
-          </div>
+          {/* Image area */}
+          {project.image?.startsWith("/images/") ? (
+            <div className="relative mb-8 h-56 overflow-hidden rounded-xl sm:h-72">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 768px"
+                priority
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            </div>
+          ) : (
+            <div
+              className={`mb-8 flex h-56 items-center justify-center rounded-xl bg-linear-to-br sm:h-72 ${
+                project.image || "from-muted to-muted/50"
+              }`}
+            >
+              <span className="text-6xl font-black tracking-tight text-white/20 select-none">
+                {project.title.charAt(0)}
+              </span>
+            </div>
+          )}
 
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
             {project.title}

@@ -1,10 +1,9 @@
 "use client";
 
 import { SpotlightCard } from "@/components/bits/SpotlightCard";
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { Project } from "@/types/project";
-import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 function GitHubIcon({ size = 14 }: { size?: number }) {
   return (
@@ -19,19 +18,33 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const hasImage = !!project.image;
+
   return (
     <SpotlightCard className="flex flex-col">
-      {/* Image placeholder */}
-      <div
-        className={cn(
-          "flex h-44 items-center justify-center bg-linear-to-br sm:h-48",
-          project.image || "from-muted to-muted/50"
-        )}
-      >
-        <span className="text-4xl font-black tracking-tight text-white/20 select-none">
-          {project.title.charAt(0)}
-        </span>
-      </div>
+      {/* Image area */}
+      {hasImage && project.image!.startsWith("/images/") ? (
+        <div className="relative h-44 overflow-hidden sm:h-48">
+          <Image
+            src={project.image!}
+            alt={project.title}
+            fill
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-70" />
+        </div>
+      ) : (
+        <div
+          className={`flex h-44 items-center justify-center bg-linear-to-br ${
+            project.image || "from-muted to-muted/50"
+          } sm:h-48`}
+        >
+          <span className="text-4xl font-black tracking-tight text-white/20 select-none">
+            {project.title.charAt(0)}
+          </span>
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
         <h3 className="text-lg font-bold">{project.title}</h3>
@@ -52,8 +65,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         {/* Links */}
-        <div className="mt-auto flex items-center gap-3 pt-2">
-          {project.demoUrl && (
+        <div className="mt-auto flex items-center justify-center gap-3 pt-2 w-full">
+          {/* {project.demoUrl && (
             <Link
               href={project.demoUrl}
               target="_blank"
@@ -62,7 +75,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             >
               Live Demo <ArrowUpRight size={14} />
             </Link>
-          )}
+          )} */}
           {project.repoUrl && (
             <Link
               href={project.repoUrl}

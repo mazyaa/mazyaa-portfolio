@@ -7,17 +7,10 @@ export const projects: Project[] = [
     title: "Training Scheduling & E-Certificate Management System",
     description:
       "A complete training management platform for scheduling sessions and generating digital certificates with verification.",
-    longDescription:
-      "Designed and built a full-stack training management platform that handles end-to-end training operations — from scheduling sessions and managing instructors to generating verifiable PDF certificates. Implemented Role-Based Access Control (RBAC) to secure different access levels for admins, instructors, and participants. The certificate module includes a verification system that allows third parties to confirm certificate authenticity online.",
-    tags: ["Next.js", "Express.js", "PostgreSQL", "TypeScript", "RBAC"],
-    image: "from-amber-500 via-orange-400 to-yellow-400",
+    tags: ["Next.js", "Express.js", "PostgreSQL", "Node.js", "TypeScript", "Hero UI", "Tanstack Query", "axios", "JWT"],
+    image: "/images/projects/project1.png",
+    repoUrl: "https://github.com/mazyaa/frontend-scheduling",
     featured: true,
-    highlights: [
-      "RBAC for admin, instructor, and participant roles",
-      "Automated PDF certificate generation",
-      "Online certificate verification system",
-      "Administrative dashboard with scheduling tools",
-    ],
   },
   {
     id: "2",
@@ -25,16 +18,30 @@ export const projects: Project[] = [
     title: "Terbangin – Flight Ticket Booking System",
     description:
       "Backend services for a flight ticket booking platform built during MSIB Independent Study at Binar Academy.",
-    longDescription:
-      "Developed the backend services for a flight ticket booking platform as part of the MSIB Independent Study program at Binar Academy. Built CRUD APIs for flight management, integrated ImageKit for media handling, and configured deployment on Google Cloud. Collaborated with frontend and cross-functional teams throughout the development lifecycle.",
-    tags: ["Node.js", "Express.js", "PostgreSQL", "ImageKit", "Google Cloud"],
-    image: "from-sky-500 via-blue-400 to-indigo-400",
+    tags: ["Node.js", "Express.js", "PostgreSQL", "React.js", "ImageKit", "Tanstack Query", "axios", "Google Cloud", "JWT"],
+    image: "/images/projects/project2.png",
+    repoUrl: "https://github.com/Rheno27/FSWBE_KM-7_Team-5_Final-Project/tree/release/AirJourney",
     featured: true,
-    highlights: [
-      "RESTful CRUD APIs for flight management",
-      "ImageKit media integration",
-      "Google Cloud deployment",
-      "Unit testing with Jest",
-    ],
+  },
+  {
+    id: "3",
+    slug: "prediction-app",
+    title: "Prediction App - Machine Learning Model Deployment",
+    description:
+      "A web application that allows users to input data and receive predictions from a deployed machine learning model use random forest algorithm.",
+    tags: ["Laravel", "Tailwind CSS", "Sqlite", "Flask API", "Python", "Random Forest Algorithm"],
+    image: "/images/projects/project3.png",
+    repoUrl: "https://github.com/mazyaa/ml-penjualan-bolen",
+    featured: true,
+  },
+  {
+    id: "4",
+    slug: "terbangin",
+    title: "Terbangin – Flight Ticket Booking System",
+    description:
+      "Backend services for a flight ticket booking platform built during MSIB Independent Study at Binar Academy.",
+    tags: ["Node.js", "Express.js", "PostgreSQL", "ImageKit", "Google Cloud", "React.js", "JWT"],
+    image: "/images/projects/project2.png",
+    featured: false,
   },
 ];
