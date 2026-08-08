@@ -18,7 +18,7 @@ export function ContactSection({ rayOrigin, className }: { rayOrigin?: Origin; c
           description="Have a project in mind or just want to say hi? Drop me a message."
         />
 
-        <div className="mx-auto grid max-w-3xl gap-10 lg:grid-cols-[1fr_auto] lg:items-start">
+        <div className="grid max-w-6xl gap-10 lg:grid-cols-[1fr_auto] lg:items-start">
           <ContactForm />
 
           <div className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left">

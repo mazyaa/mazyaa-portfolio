@@ -1,9 +1,9 @@
 "use client";
 
 import { SpotlightCard } from "@/components/bits/SpotlightCard";
-import Link from "next/link";
 import type { Project } from "@/types/project";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 function GitHubIcon({ size = 14 }: { size?: number }) {
   return (
@@ -24,13 +24,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <SpotlightCard className="flex flex-col">
       {/* Image area */}
       {hasImage && project.image!.startsWith("/images/") ? (
-        <div className="relative h-44 overflow-hidden sm:h-48">
+        <div className="relative h-44 overflow-hidden sm:h-65">
           <Image
             src={project.image!}
             alt={project.title}
             fill
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-70" />
         </div>
@@ -66,25 +65,25 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         {/* Links */}
         <div className="mt-auto flex items-center justify-center gap-3 pt-2 w-full">
-          {/* {project.demoUrl && (
-            <Link
+          {project.demoUrl && (
+            <a
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-medium text-foreground hover:text-amber-500 transition-colors"
             >
               Live Demo <ArrowUpRight size={14} />
-            </Link>
-          )} */}
+            </a>
+          )}
           {project.repoUrl && (
-            <Link
+            <a
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               <GitHubIcon size={14} /> Source
-            </Link>
+            </a>
           )}
         </div>
       </div>

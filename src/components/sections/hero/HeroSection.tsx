@@ -106,7 +106,7 @@ const HeroSection = () => {
             handle="mzryya"
             status="available"
             contactText="Contact Me"
-            avatarUrl="/images/azift.png"
+            avatarUrl="/images/mainpp.png"
             showUserInfo
             enableTilt={true}
             enableMobileTilt={false}

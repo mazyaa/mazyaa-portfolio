@@ -47,10 +47,10 @@ export function ContactForm() {
         required
         className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary/50 resize-y"
       />
-      <ElectricBorder color="#EAB308" speed={1} chaos={0.12} borderRadius={12}>
+      <ElectricBorder color="#EAB308" speed={1} chaos={0.12} borderRadius={12} className="inline-block">
         <button
           type="submit"
-          className="group flex w-full items-center justify-center gap-2 rounded-[12px] bg-linear-to-r from-yellow-400 via-amber-400 to-yellow-500 px-6 py-3 text-sm font-semibold text-slate-950 transition-all duration-300 hover:-translate-y-0.5"
+          className="group flex items-center justify-center gap-2 rounded-[12px] bg-linear-to-r from-yellow-400 via-amber-400 to-yellow-500 px-6 py-3 text-sm font-semibold text-slate-950 transition-all duration-300 hover:-translate-y-0.5"
         >
           Send Message
           <Send size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
