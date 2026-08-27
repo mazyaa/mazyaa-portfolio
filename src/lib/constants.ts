@@ -6,7 +6,7 @@ export const siteConfig = {
   email: "azisdryaa9128@gmail.com",
   socials: {
     github: "https://github.com/mazyaa",
-    linkedin: "https://linkedin.com/in/mzryya",
+    linkedin: "https://www.linkedin.com/in/muhamad-azi-sudarya-79002625a/",
   },
   navItems: [
     { label: "Home", href: "/" },

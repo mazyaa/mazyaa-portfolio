@@ -103,7 +103,7 @@ const HeroSection = () => {
           <ProfileCard
             name="M. Azi Sudarya"
             title="Fullstack Developer"
-            handle="mzryya"
+            handle="massazii"
             status="available"
             contactText="Contact Me"
             avatarUrl="/images/mainpp.png"
